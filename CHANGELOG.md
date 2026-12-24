@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.22 (2026-12-24)
+- Synchronizacja z Toyotą znów działa: od 16.12.2026 serwer Toyoty odrzucał każde zapytanie o dane (403), bo wymaga nagłówka `x-osname` i wersji aplikacji co najmniej 2.26.1; aplikacja wysyła teraz oba (za pytoyoda v7.0.4)
+
 ## 0.2.21 (2026-11-24)
 - Rekordy osobiste (F62, SPEC §62): nowy ekran „Rekordy” z kafelkiem na statusie obok „Statystyki” — sześć rekordów z lokalnego archiwum: najdłuższa trasa, najdłuższa trasa na prądzie, najwyższy udział prądu w trasie (od 20 km), najniższe spalanie trasy (od 50 km), najwięcej km w miesiącu, najniższe spalanie miesiąca (od 500 km); tylko lokalne dane, bez Room
 

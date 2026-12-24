@@ -7,8 +7,15 @@ package pl.lk.toyotacompanion.core.toyota
  * Toyota/Lexus EU only — Subaru realm intentionally NOT ported.
  */
 object ToyotaConst {
-    /** pytoyoda const.py:4 */
-    const val CLIENT_VERSION = "2.14.0"
+    /**
+     * App version announced to the gateway and the HMAC key of `x-client-ref` (pytoyoda v7.0.4 const.py).
+     * Since 2026-12-16 the gateway refuses versions below 2.26.1 with 403 "... is not allowed"; Toyota may raise
+     * the minimum again.
+     */
+    const val CLIENT_VERSION = "2.26.1"
+
+    /** Required by the gateway since 2026-12-16 (`x-osname`, pytoyoda v7.0.4 const.py). */
+    const val CLIENT_OS_NAME = "Android"
 
     /** pytoyoda const.py:7 (scheme normalized to lowercase; functionally identical) */
     const val API_BASE_URL = "https://ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io"

@@ -24,16 +24,17 @@ class ToyotaHeadersTest {
         assertEquals(UUID_MOCK, headers["guid"])
         assertEquals("Bearer TOKEN-ABC", headers["authorization"])
         assertEquals(
-            "202f85330d398dcdc7e4669743829e5e5af7119679bcd3cd9e981b5b89563a65",
+            "6224fff5003723b8836fe50cd13aebc2c498cc226eef647d17fe04afafc05152",
             headers["x-client-ref"],
-        ) { "HMAC vector from pytoyoda helpers.generate_hmac_sha256('2.14.0', uuid)" }
+        ) { "HMAC vector from pytoyoda helpers.generate_hmac_sha256('2.26.1', uuid)" }
         assertEquals(ToyotaConst.X_API_KEY, headers["x-api-key"])
         assertEquals(ToyotaConst.X_API_KEY, headers["API_KEY"])
         assertEquals("ONEAPP", headers["x-channel"])
         assertEquals("T", headers["x-brand"])
         assertEquals("EU", headers["x-region"])
         assertEquals("EU", headers["x-user-region"])
-        assertEquals(ToyotaConst.CLIENT_VERSION, headers["x-appversion"])
+        assertEquals("2.26.1", headers["x-appversion"])
+        assertEquals("Android", headers["x-osname"])
         assertEquals("corr-1", headers["x-correlationid"])
         assertEquals("okhttp/4.10.0", headers["user-agent"])
         assertEquals("JT-TEST-VIN", headers["vin"])
@@ -52,7 +53,7 @@ class ToyotaHeadersTest {
     @Test
     fun `hmac_matches_python_vector`() {
         assertEquals(
-            "202f85330d398dcdc7e4669743829e5e5af7119679bcd3cd9e981b5b89563a65",
+            "6224fff5003723b8836fe50cd13aebc2c498cc226eef647d17fe04afafc05152",
             ToyotaHeaders.hmacSha256Hex(ToyotaConst.CLIENT_VERSION, UUID_MOCK),
         )
     }

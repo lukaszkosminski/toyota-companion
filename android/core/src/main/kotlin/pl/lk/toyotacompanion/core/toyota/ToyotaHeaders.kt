@@ -37,6 +37,7 @@ object ToyotaHeaders {
             "x-client-ref" to hmacSha256Hex(ToyotaConst.CLIENT_VERSION, uuid),
             "x-correlationid" to correlationId,
             "x-appversion" to ToyotaConst.CLIENT_VERSION,
+            "x-osname" to ToyotaConst.CLIENT_OS_NAME,
             "x-channel" to "ONEAPP",
             "x-brand" to brand,
             "x-region" to "EU",

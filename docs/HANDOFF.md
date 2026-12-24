@@ -24,7 +24,7 @@
 
 ## Gotowe
 - Logika domeny (tankowania, koszt tras, ADR-005): Python `backend/` (wykonywalna specyfikacja z testami) + Kotlin `android/core/.../domain` (testy o tych samych nazwach).
-- Klient Toyoty w Kotlinie `android/core/.../toyota` (port pytoyoda v6.0.0); `:core:liveCheck` do testu na prawdziwym koncie.
+- Klient Toyoty w Kotlinie `android/core/.../toyota` (port pytoyoda v6.0.0, nagłówki bramki z v7.0.4: `x-osname` i `CLIENT_VERSION` 2.26.1, wymagane od 16.12.2026; przy 403 „… is not allowed” podnieść `CLIENT_VERSION` za pytoyoda); `:core:liveCheck` do testu na prawdziwym koncie.
 - Synchronizacja `android/core/.../sync` (SPEC §8) + repozytoria `core/data` z kontraktem w `core/testFixtures`.
 - `android/app`: baza Room 9 (schemat `9.json`, migracje automatyczne), szyfrowane dane logowania i tokeny (Keystore, ADR-007), `SyncWorker` co 30 min.
 - UI (SPEC §9): ekran logowania MyToyota + ekran statusu synchronizacji; `SessionController` ze `StateFlow` (bez ViewModela – `lifecycle-viewmodel-compose` nie jest zależnością), `CredentialVerifier` jako seam weryfikacji, hasło tylko w pamięci ekranu. Wylogowanie czyści token i dane oraz anuluje prace `toyota-sync`/`toyota-sync-now`, archiwum Room zostaje.
