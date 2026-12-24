@@ -58,6 +58,10 @@ data class ConsumptionView(
     /** First and last month with trips in the whole archive: the period the total covers. */
     val periodFrom: MonthKey? = null,
     val periodTo: MonthKey? = null,
+    /** Average kilometres per completed month with trips (the month in progress is left out), `null` without one. */
+    val averageMonthKm: BigDecimal? = null,
+    /** How many completed months [averageMonthKm] is over. */
+    val averageKmMonths: Int = 0,
 )
 
 private fun ordinal(month: MonthKey): Int = month.year * 12 + (month.month - 1)
@@ -138,6 +142,12 @@ fun consumptionView(trips: List<StoredTrip>, zone: ZoneId, today: java.time.Loca
         completedPriced.fold(BigDecimal.ZERO) { acc, m -> acc.add(requireNotNull(m.costPln)) }
             .divide(BigDecimal(completedPriced.size), 2, RoundingMode.HALF_UP)
     }
+    val completed = costs.filter { it.month < current }
+    val averageKm = if (completed.isEmpty()) {
+        null
+    } else {
+        completed.fold(BigDecimal.ZERO) { acc, m -> acc.add(m.distanceKm) }.divide(BigDecimal(completed.size), 1, RoundingMode.HALF_UP)
+    }
 
     val (trend, change) = trendOf(bars)
     return ConsumptionView(
@@ -153,6 +163,8 @@ fun consumptionView(trips: List<StoredTrip>, zone: ZoneId, today: java.time.Loca
         averageMonths = completedPriced.size,
         periodFrom = costs.firstOrNull()?.month,
         periodTo = costs.lastOrNull()?.month,
+        averageMonthKm = averageKm,
+        averageKmMonths = completed.size,
     )
 }
 

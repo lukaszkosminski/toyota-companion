@@ -131,6 +131,39 @@ fun CostsCard(view: ConsumptionView?) {
 }
 
 /**
+ * The monthly distance card (docs/SPEC.md §24): the average of the completed months as a headline, one bar per month from
+ * zero and the exact kilometres below, newest first. Hidden without a usable trip.
+ */
+@Composable
+fun DistanceCard(view: ConsumptionView?) {
+    if (view == null || view.monthCosts.isEmpty()) return
+    DashboardCard(Texts.MONTHLY_KM_TITLE, AppIcons.Route) {
+        view.averageMonthKm?.let {
+            Headline(TripsFormatting.number(it, 0), Texts.MONTHLY_KM_UNIT, Texts.costsAverageCaption(view.averageKmMonths))
+        }
+        Text(ConsumptionFormatting.totalDistanceLine(view), style = MaterialTheme.typography.bodyMedium)
+        BarChart(
+            view.monthCosts.map {
+                ChartBar(it.distanceKm.toFloat(), ConsumptionFormatting.monthShort(it.month), TripsFormatting.number(it.distanceKm, 0))
+            },
+            color = Palette.Blue,
+            thinTopLabels = true,
+        )
+        var expanded by rememberSaveable { mutableStateOf(false) }
+        val newestFirst = view.monthCosts.asReversed()
+        for (month in if (expanded) newestFirst else newestFirst.take(COST_LINES_FOLDED)) {
+            Text(ConsumptionFormatting.distanceLine(month), style = MaterialTheme.typography.bodySmall)
+        }
+        if (newestFirst.size > COST_LINES_FOLDED) {
+            TextButton(onClick = { expanded = !expanded }) {
+                Text(if (expanded) Texts.COSTS_FOLD else Texts.costsUnfold(newestFirst.size))
+            }
+        }
+        Text(Texts.MONTHLY_KM_HINT, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/**
  * Height of a month's cost bar as a share of the dearest month: none for a month without a priced trip or with 0 zł,
  * at least 3 % for any positive amount so a cheap month is still visible next to a dear one.
  */

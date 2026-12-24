@@ -134,6 +134,7 @@ Jeden właściciel pojazdu (właściciel projektu). Brak użytkowników zewnętr
 | F61 | Ręczne dodanie tankowania | W „Dzienniku tankowań” przycisk „Dodaj tankowanie”: data, godzina, litry, cena za litr albo kwota, „do pełna", stacja z paragonu, gdy czujnik nie wykrył tankowania. Poziom przed z ostatniego odczytu auta i tras po nim; bez odczytu w ciągu 30 dni albo tankowania w ±12 h – zapis odrzucony z wyjaśnieniem; zapis od razu potwierdzony, koszty przeliczone (SPEC §61) |
 
 | F62 | Rekordy osobiste | Ekran „Rekordy” z kafelkiem na statusie: sześć rekordów liczonych wyłącznie z lokalnego archiwum tras – najdłuższa trasa (km), najdłuższa trasa na prądzie (km), najwyższy udział prądu w trasie od 20 km (%), najniższe spalanie trasy od 50 km (l/100 km), najwięcej km w miesiącu i najniższe spalanie miesiąca od 500 km (l/100 km); każdy z wartością, datą i kontekstem; bez sieci, bez budzenia auta i bez nowego przechowywania (SPEC §62) |
+| F63 | Przebiegi miesięczne na ekranie statusu | Pod kosztami miesięcznymi: km z tras każdego miesiąca (słupki do 12 ostatnich i lista z liczbą tras), średnia z pełnych miesięcy oraz suma z całego archiwum (SPEC §24) |
 
 ## 9. Otwarte pytania
 Brak.

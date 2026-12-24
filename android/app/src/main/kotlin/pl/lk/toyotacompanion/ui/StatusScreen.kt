@@ -182,6 +182,7 @@ fun StatusScreen(
                     // Average consumption of the whole archive and the monthly bars (docs/SPEC.md §24).
                     ConsumptionCard(consumption, declaredConsumption, onSetDeclared)
                     CostsCard(consumption)
+                    DistanceCard(consumption)
                 }
 
                 // The menu closes the first screen, under the cards, as the owner wants it (docs/SPEC.md §10.4); the scroll position

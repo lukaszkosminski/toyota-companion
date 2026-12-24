@@ -312,7 +312,7 @@ Szacunek litrów z czujnika (F2a) – §2a, §11.2 i §11.3; powiadomienia – �
 - Kolejność: stan (chip świeżości, godzina ostatniej synchronizacji, linia „Telemetria: N odczytów”), liczniki w dwóch rzędach po dwa
   (Trasy / Poziom paliwa / Przebieg / Oczekujące tankowania),
   błąd synchronizacji (jeśli jest), przycisk ceny oczekującego tankowania (jeśli jest), przycisk „Synchronizuj teraz” na pełną szerokość
-  (gest przeciągnięcia w dół robi to samo), potem karty: „Prognoza” (🔮), „Spalanie” (⛽) i „Koszty miesięczne” (💰), a na dole pierwszej strony **menu kafelków** (z przypomnieniem o kopii i linią „Ostatnia kopia archiwum”). Kafelki wróciły na dół decyzją właściciela z 2026-11-10 (propozycja U13 z przeglądu C32 wycofana po wypróbowaniu w v0.2.7); ekran pamięta przewinięcie po powrocie z podstrony (§9.3), więc kafelki zostają pod ręką.
+  (gest przeciągnięcia w dół robi to samo), potem karty: „Prognoza” (🔮), „Spalanie” (⛽), „Koszty miesięczne” (💰) i „Przebiegi miesięczne”, a na dole pierwszej strony **menu kafelków** (z przypomnieniem o kopii i linią „Ostatnia kopia archiwum”). Kafelki wróciły na dół decyzją właściciela z 2026-11-10 (propozycja U13 z przeglądu C32 wycofana po wypróbowaniu w v0.2.7); ekran pamięta przewinięcie po powrocie z podstrony (§9.3), więc kafelki zostają pod ręką.
 - Karta to zaokrąglony kontener z ikoną i tytułem, jedno miejsce na odstępy, kształty i typografię (`DashboardCard`, `Headline`, `Pill`, `MenuTile` w `ui/Dashboard.kt`); kolory z motywu
   (jasny, ciemny i dynamiczny). Spalanie: duża liczba „4,13 l/100 km” z podpisem, trend jako kolorowa pigułka (rosnący – kolor błędu, malejący – kolor główny, stabilny – neutralny),
   słupki z zaokrąglonymi górami; kierunek trendu w pigułce pokazuje tylko ikona (tekst „rosnące (+8,2 %)” bez strzałki; strzałka zostaje w linii widżetu). Koszty: duża suma „1 182,89 zł”, słupki od zera, trzy najnowsze miesiące w szczegółach, reszta za „Pokaż wszystkie miesiące (N)”.
@@ -901,6 +901,9 @@ ekranie „Pogoda i spalanie” (§23).
   kosztu `NONE` liczy się jak bez ceny), km (0,1), zł/100 km = Σ koszt / Σ km tras z ceną i liczba tras bez ceny; miesiące z trasami, także krótkie
   i niepełny bieżący, najwyżej 12 ostatnich od najstarszego. Słupki od zera (kwoty), podpis nad słupkiem – pełne złotówki; pod słupkami lista
   miesięcy od najnowszego z dokładną kwotą i km. Nagłówek karty to średni koszt na miesiąc (suma kosztów ukończonych miesięcy z ceną podzielona przez ich liczbę, 0,01 zł; bieżący miesiąc nie jest pełny i odpada; bez takiego miesiąca brak nagłówka), a pod nim „Razem (kwi 2026 – lis 2026): 1 182,89 zł” – suma kosztów tras z ceną CAŁEGO archiwum (nie roku) z okresem od pierwszego do ostatniego miesiąca z trasami i liczbą tras bez ceny.
+- Przebiegi miesięczne (PRD F63, osobna karta pod kosztami, `DistanceCard`): km tras na miesiąc (0,1; te same miesiące co w kosztach, z ceną i bez), słupki od zera z pełnymi km nad słupkiem
+  (gdy wartości się nie mieszczą, co druga, jak podpisy w §10.4), pod nimi lista od najnowszego „paź: 776,4 km · 45 tras” (trzy miesiące, reszta po rozwinięciu). Nagłówek to średnia km ukończonych miesięcy
+  z trasami (bieżący odpada; bez takiego miesiąca brak nagłówka), pod nim suma km całego archiwum z okresem. To km z tras, nie z licznika auta.
 
 ## 29. Podsumowanie roku (PRD F28)
 `app/ui/YearSummary.kt`, `YearSummaryController.kt`, `YearSummaryScreen.kt` (prezentacja na `StoredTrip`, bez GPS, bez lustra w Pythonie). Wejście: przycisk

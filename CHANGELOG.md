@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.23 (2026-12-24)
+- Status: nowa karta „Przebiegi miesięczne” pod „Kosztami miesięcznymi” – słupki km z ostatnich 12 miesięcy, średnia z pełnych miesięcy, suma z całego archiwum i lista miesięcy z liczbą tras (F63, SPEC §24)
+
 ## 0.2.22 (2026-12-24)
 - Synchronizacja z Toyotą znów działa: od 16.12.2026 serwer Toyoty odrzucał każde zapytanie o dane (403), bo wymaga nagłówka `x-osname` i wersji aplikacji co najmniej 2.26.1; aplikacja wysyła teraz oba (za pytoyoda v7.0.4)
 

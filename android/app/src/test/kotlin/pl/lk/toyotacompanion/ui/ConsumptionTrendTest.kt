@@ -262,3 +262,46 @@ class MonthlyAverageTest {
         assertEquals("średnio z pełnych miesięcy (6), bez bieżącego", Texts.costsAverageCaption(6))
     }
 }
+
+/** docs/SPEC.md §24: the kilometres of each month, their average and the lines of the distance card. */
+class MonthlyDistanceTest {
+    private val today = java.time.LocalDate.parse("2026-11-05")
+
+    @Test
+    fun `the average distance is over the completed months, priced or not`() {
+        val view = consumptionView(
+            listOf(
+                priced("a", "2026-09-10T08:00:00Z", 1000.0, null),
+                priced("b", "2026-10-10T08:00:00Z", 500.5, "200.00"),
+                priced("c", "2026-11-02T08:00:00Z", 10.0, "9.00"),
+            ),
+            WARSAW,
+            today,
+        )
+        assertEquals(BigDecimal("750.3"), view.averageMonthKm)
+        assertEquals(2, view.averageKmMonths)
+        assertEquals(listOf(BigDecimal("1000.0"), BigDecimal("500.5"), BigDecimal("10.0")), view.monthCosts.map { it.distanceKm })
+    }
+
+    @Test
+    fun `only the month in progress gives no average distance`() {
+        val view = consumptionView(listOf(priced("a", "2026-11-02T08:00:00Z", 10.0, null)), WARSAW, today)
+        assertNull(view.averageMonthKm)
+        assertEquals(0, view.averageKmMonths)
+        assertEquals(1, view.monthCosts.size)
+    }
+
+    @Test
+    fun `the distance lines read in Polish`() {
+        val view = consumptionView(
+            listOf(priced("a", "2026-09-10T08:00:00Z", 1200.0, null), priced("b", "2026-10-10T08:00:00Z", 34.5, null)),
+            WARSAW,
+            today,
+        )
+        assertEquals("wrz: 1\u00A0200,0 km · 1 trasa", ConsumptionFormatting.distanceLine(view.monthCosts.first()).withPlainUnits())
+        assertEquals("Razem (wrz 2026 – paź 2026): 1\u00A0234,5 km", ConsumptionFormatting.totalDistanceLine(view).withPlainUnits())
+    }
+
+    /** The space before the unit may be a no-break one; the tests only care about the text. */
+    private fun String.withPlainUnits(): String = replace("\u00A0km", " km")
+}

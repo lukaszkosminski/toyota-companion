@@ -93,6 +93,7 @@ internal fun barShowsLabel(index: Int, count: Int, stride: Int): Boolean = (coun
  * width (centred under the bar), and when the widest label is wider than the room one bar has, only every second (third, ...) bar
  * prints its label - counted back from the newest - while the others keep theirs for the screen reader only. So twelve weekly
  * `24.08` labels on a 360 dp screen, or `sty 27`, stay whole in either language and at a larger system font.
+ * [thinTopLabels] applies the same rule to the values above the bars, for wide ones such as `1 234`.
  */
 @Composable
 fun BarChart(
@@ -101,6 +102,7 @@ fun BarChart(
     color: Color = MaterialTheme.colorScheme.primary,
     max: Float? = null,
     height: androidx.compose.ui.unit.Dp = 96.dp,
+    thinTopLabels: Boolean = false,
 ) {
     if (bars.isEmpty()) return
     val axis = (max ?: bars.maxOf { it.value }).coerceAtLeast(0.0001f)
@@ -114,13 +116,25 @@ fun BarChart(
         val widest = remember(bars.map { it.label }, labelStyle, density) {
             bars.maxOf { measurer.measure(it.label, labelStyle, softWrap = false, maxLines = 1).size.width }
         }
-        val stride = barLabelStride(widest.toFloat(), pitchPx, with(density) { LABEL_GAP_DP.dp.toPx() })
+        val gapPx = with(density) { LABEL_GAP_DP.dp.toPx() }
+        val stride = barLabelStride(widest.toFloat(), pitchPx, gapPx)
+        val widestTop = remember(bars.map { it.top }, labelStyle, density, thinTopLabels) {
+            if (!thinTopLabels) 0 else bars.maxOf { bar -> bar.top?.let { measurer.measure(it, labelStyle, softWrap = false, maxLines = 1).size.width } ?: 0 }
+        }
+        val topStride = barLabelStride(widestTop.toFloat(), pitchPx, gapPx)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
             bars.forEachIndexed { index, bar ->
                 val barColor = bar.color ?: color
                 Column(modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
                     if (bar.top != null) {
-                        Text(bar.top, style = labelStyle, maxLines = 1, softWrap = false, modifier = Modifier.wrapContentWidth(unbounded = true))
+                        Text(
+                            bar.top,
+                            style = labelStyle,
+                            maxLines = 1,
+                            softWrap = false,
+                            color = if (barShowsLabel(index, bars.size, topStride)) Color.Unspecified else Color.Transparent,
+                            modifier = Modifier.wrapContentWidth(unbounded = true),
+                        )
                     }
                     Canvas(modifier = Modifier.fillMaxWidth().height(height)) {
                         drawLine(grid, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 2f)

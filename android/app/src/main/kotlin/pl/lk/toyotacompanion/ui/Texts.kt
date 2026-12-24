@@ -688,6 +688,12 @@ object Texts {
         "średnio z całego okresu, $km",
         "all-time average, $km",
     )
+    val MONTHLY_KM_TITLE: String get() = Lang.pick("Przebiegi miesięczne", "Monthly distance")
+    val MONTHLY_KM_UNIT: String get() = Lang.pick("km / miesiąc", "km / month")
+    val MONTHLY_KM_HINT: String get() = Lang.pick(
+        "Słupki: suma km z tras w miesiącu, od zera. Pod słupkami: miesiące od najstarszego.",
+        "Bars: total km of the month's trips, from zero. Below bars: months from oldest.",
+    )
     val COSTS_FOLD: String get() = Lang.pick("Zwiń", "Collapse")
     fun costsUnfold(count: Int): String = Lang.pick("Pokaż wszystkie miesiące ($count)", "Show all months ($count)")
     fun consumptionOverall(litres: String, km: String): String = Lang.pick(

@@ -78,10 +78,20 @@ object ConsumptionFormatting {
 
     /** `Razem od kwi 2026 do lis 2026: 1 182,89 zł · bez ceny: 12`; `null` without a single price. */
     fun totalCostLine(view: ConsumptionView): String? = view.totalCost?.let {
-        val period = view.periodFrom?.let { from -> view.periodTo?.let { to -> monthWithYear(from) + " – " + monthWithYear(to) } }
-        Texts.consumptionTotalCost(TripsFormatting.money(it), period) +
+        Texts.consumptionTotalCost(TripsFormatting.money(it), periodText(view)) +
             if (view.totalTripsWithoutCost > 0) Texts.SEPARATOR + Texts.tripsWithoutCost(view.totalTripsWithoutCost) else ""
     }
+
+    /** `Razem (kwi 2026 – lis 2026): 4 625,9 km`: the kilometres of the whole archive with its period. */
+    fun totalDistanceLine(view: ConsumptionView): String =
+        Texts.consumptionTotalCost(TripsFormatting.kilometers(view.overallKm), periodText(view))
+
+    /** A month of the distance card: `paź: 776,4 km · 45 tras`. */
+    fun distanceLine(month: MonthCost): String =
+        monthShort(month.month) + ": " + TripsFormatting.kilometers(month.distanceKm) + Texts.SEPARATOR + Texts.tripsShort(month.trips)
+
+    private fun periodText(view: ConsumptionView): String? =
+        view.periodFrom?.let { from -> view.periodTo?.let { to -> monthWithYear(from) + " – " + monthWithYear(to) } }
 
     /** `kwi 2026`: the short month with its year, for a period that may span years. */
     fun monthWithYear(month: MonthKey): String = MONTHS_SHORT[month.month - 1] + " " + month.year
